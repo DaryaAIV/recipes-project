@@ -29,7 +29,7 @@ async function getRecipes(req, res, next) {
             const searchTerm = search.toLowerCase();
             recipes = recipes.filter(r => r.title.toLowerCase().includes(searchTerm) || r.description.toLowerCase().includes(searchTerm));
         }
-        res.status(200).join(recipes);
+        res.status(200).json(recipes);
     } catch (error) {
         next(error);
     }
@@ -62,7 +62,7 @@ async function addRecipe(req, res, next) {
         };
         recipes.push(newRecipe);
         await writeRecipes(recipes);
-        res.status(201).join(newRecipe);
+        res.status(201).json(newRecipe);
     } catch (error) {
         next(error);
     }
